@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres
+    container_name: Product_DB
+    environment:
+      POSTGRES_USER: Kia
+      POSTGRES_PASSWORD: KiaPassword
+      POSTGRES_DB: My_Product_DB
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
